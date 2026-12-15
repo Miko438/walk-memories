@@ -35,7 +35,7 @@
   /* ЭКРАН 2: РАБОЧИЙ СТОЛ WIN 7 */
   #desktop-screen {
     position: fixed; inset: 0;
-    background: url('assets/bg_win7.jpg') center/cover no-repeat;
+    background: url('bg_win7.jpg') center/cover no-repeat;
     display: none;
   }
   .shortcut {
@@ -133,7 +133,7 @@
   <div id="splash-screen">
     <h1 class="splash-title">ПРОГУЛКА ВОСПОМИНАНИЙ</h1>
     <button class="start-btn" onclick="startWalk()">Потопали →</button>
-    <img src="assets/cat.png" alt="Кот" class="splash-cat">
+    <img src="cat.png" alt="Кот" class="splash-cat">
   </div>
 
   <!-- ЭКРАН 2: РАБОЧИЙ СТОЛ -->
@@ -142,7 +142,7 @@
 
     <!-- МАСКОТ -->
     <div class="mascot-box">
-      <img src="assets/mascot_default.png" alt="Гид" class="mascot-img" id="mascot-img" onclick="replayVoice()" title="Нажми, чтобы повторить фразу">
+      <img src="mascot_default.png" alt="Гид" class="mascot-img" id="mascot-img" onclick="replayVoice()" title="Нажми, чтобы повторить фразу">
       <div class="speech-bubble" id="mascot-bubble">Так чё куда идём?</div>
     </div>
   </div>
@@ -171,80 +171,80 @@
 <script>
   const DESKTOP_DATA = {
     introText: "Так чё куда идём?",
-    introAudio: "assets/voice_intro.mp3",
-    defaultMascot: "assets/mascot_default.png",
-    clickSound: "assets/click.mp3",
+    introAudio: "voice_intro.mp3",
+    defaultMascot: "mascot_default.png",
+    clickSound: "click.mp3",
 
     locations: [
       {
         title: "Болгария",
-        icon: "assets/icon_bulgaria.jpg",
+        icon: "icon_bulgaria.jpg",
         top: "18%", left: "22%",
         fileName: "болгария_воспоминания.mp4",
-        videoSrc: "assets/video_bulgaria.mp4",
+        videoSrc: "video_bulgaria.mp4",
         mascotText: "Я бы туда ну..ещё раз бы, да",
-        mascotAudio: "assets/voice_bulgaria.mp3",
-        mascotImg: "assets/mascot_bulgaria.png"
+        mascotAudio: "voice_bulgaria.mp3",
+        mascotImg: "mascot_bulgaria.png"
       },
       {
         title: "Глеб",
-        icon: "assets/icon_gleb.jpg",
+        icon: "icon_gleb.jpg",
         top: "16%", left: "50%",
         fileName: "у_глеба.mp4",
-        videoSrc: "assets/video_gleb.mp4",
+        videoSrc: "video_gleb.mp4",
         mascotText: "Ой бля, ну пошли",
-        mascotAudio: "assets/voice_gleb.mp3",
-        mascotImg: "assets/mascot_gleb.png"
+        mascotAudio: "voice_gleb.mp3",
+        mascotImg: "mascot_gleb.png"
       },
       {
         title: "Вова",
-        icon: "assets/icon_vova.jpg",
+        icon: "icon_vova.jpg",
         top: "18%", left: "78%",
         fileName: "вова_архив.mp4",
-        videoSrc: "assets/video_vova.mp4",
+        videoSrc: "video_vova.mp4",
         mascotText: "Ебать вы вспомнили",
-        mascotAudio: "assets/voice_vova.mp3",
-        mascotImg: "assets/mascot_vova.png"
+        mascotAudio: "voice_vova.mp3",
+        mascotImg: "mascot_vova.png"
       },
       {
         title: "Сюса",
-        icon: "assets/icon_syusa.jpg",
+        icon: "icon_syusa.jpg",
         top: "45%", left: "34%",
         fileName: "сюса_моменты.mp4",
-        videoSrc: "assets/video_syusa.mp4",
+        videoSrc: "video_syusa.mp4",
         mascotText: "Ой, давай уже быстрее врубай",
-        mascotAudio: "assets/voice_syusa.mp3",
-        mascotImg: "assets/mascot_syusa.png"
+        mascotAudio: "voice_syusa.mp3",
+        mascotImg: "mascot_syusa.png"
       },
       {
         title: "Бухать",
-        icon: "assets/icon_party.jpg",
+        icon: "icon_party.jpg",
         top: "45%", left: "66%",
         fileName: "лютый_движ.mp4",
-        videoSrc: "assets/video_party.mp4",
+        videoSrc: "video_party.mp4",
         mascotText: "О это моя любимая часть",
-        mascotAudio: "assets/voice_party.mp3",
-        mascotImg: "assets/mascot_party.png"
+        mascotAudio: "voice_party.mp3",
+        mascotImg: "mascot_party.png"
       },
       {
         title: "Погуляшки",
-        icon: "assets/icon_walk.jpg",
+        icon: "icon_walk.jpg",
         top: "72%", left: "48%",
         fileName: "наши_прогулки.mp4",
-        videoSrc: "assets/video_walk.mp4",
+        videoSrc: "video_walk.mp4",
         mascotText: "Ну это так, по мелочи",
-        mascotAudio: "assets/voice_walk.mp3",
-        mascotImg: "assets/mascot_walk.png"
+        mascotAudio: "voice_walk.mp3",
+        mascotImg: "mascot_walk.png"
       },
       {
         title: "Иза",
-        icon: "assets/icon_iza.jpg",
+        icon: "icon_iza.jpg",
         top: "72%", left: "78%",
         fileName: "иза_видео.mp4",
-        videoSrc: "assets/video_iza.mp4",
+        videoSrc: "video_iza.mp4",
         mascotText: "Ой, давай уже быстрее врубай",
-        mascotAudio: "assets/voice_iza.mp3",
-        mascotImg: "assets/mascot_iza.png"
+        mascotAudio: "voice_iza.mp3",
+        mascotImg: "mascot_iza.png"
       }
     ]
   };
