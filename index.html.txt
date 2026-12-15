@@ -1,0 +1,214 @@
+
+<script>
+  const DESKTOP_DATA = {
+    introText: "Так чё куда идём?",
+    introAudio: "assets/voice_intro.mp3",
+    defaultMascot: "assets/mascot_default.png",
+    clickSound: "assets/click.mp3",
+
+    locations: [
+      {
+        title: "Болгария",
+        icon: "assets/icon_bulgaria.jpg",
+        top: "18%", left: "22%",
+        fileName: "болгария_воспоминания.mp4",
+        videoSrc: "assets/video_bulgaria.mp4",
+        mascotText: "Я бы туда ну..ещё раз бы, да",
+        mascotAudio: "assets/voice_bulgaria.mp3",
+        mascotImg: "assets/mascot_bulgaria.png"
+      },
+      {
+        title: "Глеб",
+        icon: "assets/icon_gleb.jpg",
+        top: "16%", left: "50%",
+        fileName: "у_глеба.mp4",
+        videoSrc: "assets/video_gleb.mp4",
+        mascotText: "Ой бля, ну пошли",
+        mascotAudio: "assets/voice_gleb.mp3",
+        mascotImg: "assets/mascot_gleb.png"
+      },
+      {
+        title: "Вова",
+        icon: "assets/icon_vova.jpg",
+        top: "18%", left: "78%",
+        fileName: "вова_архив.mp4",
+        videoSrc: "assets/video_vova.mp4",
+        mascotText: "Ебать вы вспомнили",
+        mascotAudio: "assets/voice_vova.mp3",
+        mascotImg: "assets/mascot_vova.png"
+      },
+      {
+        title: "Сюса",
+        icon: "assets/icon_syusa.jpg",
+        top: "45%", left: "34%",
+        fileName: "сюса_моменты.mp4",
+        videoSrc: "assets/video_syusa.mp4",
+        mascotText: "Ой, давай уже быстрее врубай",
+        mascotAudio: "assets/voice_syusa.mp3",
+        mascotImg: "assets/mascot_syusa.png"
+      },
+      {
+        title: "Бухать",
+        icon: "assets/icon_party.jpg",
+        top: "45%", left: "66%",
+        fileName: "лютый_движ.mp4",
+        videoSrc: "assets/video_party.mp4",
+        mascotText: "О это моя любимая часть",
+        mascotAudio: "assets/voice_party.mp3",
+        mascotImg: "assets/mascot_party.png"
+      },
+      {
+        title: "Погуляшки",
+        icon: "assets/icon_walk.jpg",
+        top: "72%", left: "48%",
+        fileName: "наши_прогулки.mp4",
+        videoSrc: "assets/video_walk.mp4",
+        mascotText: "Ну это так, по мелочи",
+        mascotAudio: "assets/voice_walk.mp3",
+        mascotImg: "assets/mascot_walk.png"
+      },
+      {
+        title: "Иза",
+        icon: "assets/icon_iza.jpg",
+        top: "72%", left: "78%",
+        fileName: "иза_видео.mp4",
+        videoSrc: "assets/video_iza.mp4",
+        mascotText: "Ой, давай уже быстрее врубай",
+        mascotAudio: "assets/voice_iza.mp3",
+        mascotImg: "assets/mascot_iza.png"
+      }
+    ]
+  };
+
+  const clickAudio = new Audio(DESKTOP_DATA.clickSound);
+  let currentVoice = new Audio();
+
+  function playClick() {
+    clickAudio.currentTime = 0;
+    clickAudio.play().catch(() => {});
+  }
+
+  function speak(text, audioSrc, customImg) {
+    const bubble = document.getElementById('mascot-bubble');
+    const mascotImg = document.getElementById('mascot-img');
+
+    mascotImg.src = customImg || DESKTOP_DATA.defaultMascot;
+    bubble.textContent = text;
+    bubble.classList.remove('visible');
+
+    setTimeout(() => bubble.classList.add('visible'), 50);
+
+    currentVoice.pause();
+
+    if (audioSrc) {
+      currentVoice = new Audio(audioSrc);
+      currentVoice.play().catch(() => {});
+    }
+  }
+
+  function replayVoice() {
+    playClick();
+
+    if (currentVoice.src) {
+      currentVoice.currentTime = 0;
+      currentVoice.play().catch(() => {});
+    }
+  }
+
+  const grid = document.getElementById('desktop-icons');
+
+  DESKTOP_DATA.locations.forEach((loc) => {
+    const item = document.createElement('div');
+
+    item.className = 'shortcut';
+    item.style.top = loc.top;
+    item.style.left = loc.left;
+
+    item.innerHTML = `<img src="${loc.icon}" alt=""><span>${loc.title}</span>`;
+
+    item.onclick = () => openFolder(loc);
+
+    grid.appendChild(item);
+  });
+
+  function startWalk() {
+    playClick();
+
+    const splash = document.getElementById('splash-screen');
+    splash.style.opacity = '0';
+
+    setTimeout(() => {
+      splash.style.display = 'none';
+
+      document.getElementById('desktop-screen').style.display = 'block';
+
+      speak(
+        DESKTOP_DATA.introText,
+        DESKTOP_DATA.introAudio,
+        DESKTOP_DATA.defaultMascot
+      );
+    }, 600);
+  }
+
+  function openFolder(loc) {
+    playClick();
+
+    document.getElementById('folder-title').textContent = `📁 ${loc.title}`;
+
+    const filesContainer = document.getElementById('folder-files');
+
+    filesContainer.innerHTML = `
+      <div class="file-item" id="active-video-file">
+        <div class="file-icon">🎬</div>
+        <div class="file-name">${loc.fileName}</div>
+      </div>
+    `;
+
+    document.getElementById('active-video-file').onclick = () => openPlayer(loc);
+
+    document.getElementById('folder-window').style.display = 'flex';
+  }
+
+  function closeFolder() {
+    playClick();
+
+    document.getElementById('folder-window').style.display = 'none';
+  }
+
+  function openPlayer(loc) {
+    playClick();
+
+    document.getElementById('player-title').textContent =
+      `▶ ${loc.fileName} — Проигрыватель Windows Media`;
+
+    const video = document.getElementById('wmp-video');
+
+    video.src = loc.videoSrc;
+    video.pause();
+
+    document.getElementById('player-window').style.display = 'flex';
+
+    speak(loc.mascotText, loc.mascotAudio, loc.mascotImg);
+  }
+
+  function closePlayer() {
+    playClick();
+
+    const video = document.getElementById('wmp-video');
+
+    video.pause();
+    video.src = '';
+
+    currentVoice.pause();
+
+    document.getElementById('player-window').style.display = 'none';
+
+    speak(
+      DESKTOP_DATA.introText,
+      null,
+      DESKTOP_DATA.defaultMascot
+    );
+  }
+</script>
+</body>
+</html>
